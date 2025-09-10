@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movies</title>
+  <style>
+    body {
+      background: #222;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #333;
+    }
+
+    header h1 {
+      font-size: 60px;
+      margin: 0;
+    }
+
+    header h1 span {
+      color: deepskyblue;
+    }
+
+    .controls {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .controls input, .controls select, .controls button {
+      padding: 8px 12px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .controls button {
+      background: #e74c3c;
+      color: white;
+      cursor: pointer;
+    }
+
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .movie-card {
+      background: #111;
+      border-radius: 10px;
+      padding: 10px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.5);
+    }
+
+    .movie-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .movie-card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .movie-card p {
+      font-size: 14px;
+      color: #aaa;
+      margin: 2px 0;
+    }
+
+    .movie-card button {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      background: #2ecc71;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><span>M</span>OVIES<span>!</span></h1>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Enter your movie name">
+    <select id="filter">
+      <option value="all">All</option>
+      <option value="comedy">Comedy</option>
+      <option value="drama">Drama</option>
+      <option value="action">Action</option>
+    </select>
+    <button onclick="sortMovies()">Sort</button>
+    <button onclick="searchMovie()">Search</button>
+  </div>
+
+  <div class="movie-grid" id="movieGrid"></div>
+
+  <script>
+    const movies = [
+      {title: "Deadpool 1", year: 2016, genre: "action"},
+      {title: "Deadpool 2", year: 2018, genre: "action"},
+      {title: "Deadpool 3", year: 2025, genre: "comedy"},
+      {title: "Funny Pool", year: 2017, genre: "comedy"},
+      {title: "Drama Pool", year: 2019, genre: "drama"},
+      {title: "Action Hero", year: 2020, genre: "action"},
+      {title: "Super Pool", year: 2015, genre: "comedy"},
+      {title: "Mega Pool", year: 2014, genre: "drama"},
+      {title: "Pool Force", year: 2013, genre: "action"},
+      {title: "X Pool", year: 2012, genre: "action"},
+      {title: "Pool Returns", year: 2011, genre: "drama"},
+      {title: "Pool Forever", year: 2010, genre: "comedy"},
+      {title: "Pool World", year: 2009, genre: "action"},
+      {title: "Pool Endgame", year: 2008, genre: "drama"},
+      {title: "Pool Origins", year: 2007, genre: "action"}
+    ];
+
+    const grid = document.getElementById("movieGrid");
+
+    function renderMovies(list) {
+      grid.innerHTML = "";
+      list.forEach(movie => {
+        grid.innerHTML += `
+          <div class="movie-card">
+            <img src="deadpool.png" alt="${movie.title}">
+            <h3>${movie.title}</h3>
+            <p>${movie.year}</p>
+            <p>${movie.genre}</p>
+            <button>More info</button>
+          </div>
+        `;
+      });
+    }
+
+    function searchMovie() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = movies.filter(m => m.title.toLowerCase().includes(query));
+      renderMovies(filtered);
+    }
+
+    function sortMovies() {
+      const sorted = [...movies].sort((a, b) => a.year - b.year);
+      renderMovies(sorted);
+    }
+
+    // Initial render
+    renderMovies(movies);
+  </script>
+
+</body>
+</html>
